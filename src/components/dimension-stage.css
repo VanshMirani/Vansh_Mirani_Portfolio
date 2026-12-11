@@ -1,0 +1,367 @@
+.dimension-stage {
+  position: relative;
+  min-width: 0;
+}
+
+.dimension-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.dimension-hint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #718baa;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.dimension-hint > i {
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  border: 1px solid #91c9ff;
+  transform: rotate(45deg);
+}
+
+.dimension-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 7px 11px;
+  flex: 0 0 auto;
+  border: 1px solid #54779e63;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #25426677, #101d30);
+  color: #bcdcff;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+  transition:
+    border-color 160ms,
+    background 160ms;
+}
+
+.dimension-toggle:hover,
+.dimension-toggle[aria-expanded="true"] {
+  border-color: #81b5edaa;
+  background: #213a59;
+}
+
+.dimension-toggle:focus-visible {
+  outline: 2px solid #b7dcff;
+  outline-offset: 4px;
+}
+
+.dimension-toggle-mark {
+  margin-left: 4px;
+  font-size: 15px;
+  line-height: 1;
+  color: #7eacd9;
+}
+
+.dimension-scene {
+  --dimension-x: 0deg;
+  --dimension-y: 0deg;
+  --dimension-light-x: 50%;
+  --dimension-light-y: 35%;
+  position: relative;
+  min-width: 0;
+  padding-bottom: 0;
+  isolation: isolate;
+  pointer-events: none;
+  transition: padding-bottom 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dimension-front {
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+  /* Keep the working UI on one hit-testable plane. Each sheet supplies its own
+     perspective so no control can rotate behind the scene's parent plane. */
+  transform: perspective(1400px) rotateX(var(--dimension-x))
+    rotateY(var(--dimension-y));
+  transform-origin: 50% 40%;
+  transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dimension-reflection {
+  position: absolute;
+  z-index: 4;
+  inset: 66px 1px 29px;
+  pointer-events: none;
+  border-radius: 17px;
+  background: radial-gradient(
+    ellipse at var(--dimension-light-x) var(--dimension-light-y),
+    #b5dfff08,
+    transparent 50%
+  );
+  box-shadow:
+    inset 1px 1px 0 #b1d6ff12,
+    inset -1px -1px 0 #86bfff09;
+}
+
+.dimension-layers {
+  position: absolute;
+  z-index: 1;
+  inset: 0 14px 0;
+  pointer-events: none;
+}
+
+.dimension-sheet {
+  position: absolute;
+  inset: 70px 0 29px;
+  border: 1px solid #79b5ef63;
+  border-radius: 16px;
+  overflow: hidden;
+  opacity: 0;
+  transform-origin: 50% 35%;
+  background: linear-gradient(135deg, #143456f5, #10203a 65%, #172d46);
+  box-shadow:
+    0 14px 30px -22px #000c,
+    inset 0 1px 0 #c6e4ff1a;
+  transition:
+    opacity 400ms,
+    transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    bottom 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dimension-sheet-data {
+  z-index: 1;
+  transform: perspective(1400px) translateY(0) translateZ(-70px) rotateX(0deg)
+    rotateY(0deg);
+  background: linear-gradient(145deg, #102e43, #0d1f32 65%, #13374a);
+  border-color: #5ba7be6b;
+}
+
+.dimension-sheet-logic {
+  z-index: 2;
+  transform: perspective(1400px) translateY(0) translateZ(-35px) rotateX(0deg)
+    rotateY(0deg);
+}
+
+.dimension-sheet-traces {
+  position: absolute;
+  inset: 0 0 44px;
+  opacity: 0.4;
+  background-image:
+    linear-gradient(#84baff0b 1px, transparent 1px),
+    linear-gradient(90deg, #84baff0b 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dimension-sheet-traces i {
+  position: absolute;
+  width: 40%;
+  height: 18%;
+  border: 1px solid #75b9f836;
+  border-radius: 9px;
+  top: 18%;
+  left: 10%;
+}
+
+.dimension-sheet-traces i:nth-child(2) {
+  top: 44%;
+  left: 33%;
+}
+.dimension-sheet-traces i:nth-child(3) {
+  top: 68%;
+  left: 17%;
+}
+.dimension-sheet-traces i:nth-child(4) {
+  top: 29%;
+  left: 77%;
+  width: 5px;
+  height: 5px;
+  background: #9edaff;
+  border-radius: 50%;
+}
+.dimension-sheet-traces i:nth-child(5) {
+  top: 72%;
+  left: 85%;
+  width: 5px;
+  height: 5px;
+  background: #9edaff;
+  border-radius: 50%;
+}
+
+.dimension-sheet-label,
+.dimension-front-label {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #aecff0;
+  font-size: 10px;
+  letter-spacing: 0.2px;
+}
+
+.dimension-sheet-label > span,
+.dimension-front-label > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dimension-sheet-label > span:last-child,
+.dimension-front-label > span:last-child {
+  font-size: 9px;
+  color: #81aaca;
+}
+
+.dimension-sheet-label i,
+.dimension-front-label i {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #81c6ec;
+  box-shadow: 0 0 9px #6dc4ff44;
+}
+
+.dimension-front-label {
+  bottom: 0;
+  height: 26px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 350ms;
+}
+
+.dimension-front .showcase-footnote {
+  transition: opacity 250ms;
+}
+
+.dimension-expanded .dimension-scene {
+  padding-bottom: 112px;
+}
+
+.dimension-expanded .dimension-front {
+  transform: perspective(1400px) translateZ(30px)
+    rotateX(calc(12deg + var(--dimension-x)))
+    rotateY(calc(-13deg + var(--dimension-y))) scale(0.94);
+}
+
+.dimension-expanded .dimension-sheet {
+  opacity: 1;
+  bottom: 141px;
+}
+
+.dimension-expanded .dimension-sheet-logic {
+  transform: perspective(1400px) translateY(62px) translateZ(-30px)
+    rotateX(10deg) rotateY(-11deg);
+}
+
+.dimension-expanded .dimension-sheet-data {
+  transform: perspective(1400px) translateY(124px) translateZ(-65px)
+    rotateX(8deg) rotateY(-9deg);
+}
+
+.dimension-expanded .dimension-front-label {
+  opacity: 1;
+}
+.dimension-expanded .showcase-footnote {
+  opacity: 0;
+}
+
+.dimension-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .dimension-hint {
+    max-width: 130px;
+    font-size: 9px;
+  }
+  .dimension-toggle {
+    font-size: 9px;
+    padding-inline: 8px;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dimension-toolbar {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .dimension-hint {
+    max-width: 115px;
+    font-size: 9px;
+  }
+  .dimension-toggle {
+    min-height: 44px;
+    font-size: 9px;
+    gap: 5px;
+    padding-inline: 9px;
+  }
+  .dimension-toggle-mark {
+    margin-left: 0;
+  }
+  .dimension-layers {
+    inset-inline: 8px;
+  }
+  .dimension-sheet {
+    border-radius: 13px;
+  }
+  .dimension-expanded .dimension-front {
+    transform: perspective(1400px) translateZ(10px) rotateX(3deg) rotateY(-3deg)
+      scale(0.97);
+  }
+  .dimension-expanded .dimension-sheet-logic {
+    transform: perspective(1400px) translateY(51px) translateZ(-15px)
+      rotateX(3deg) rotateY(-3deg);
+  }
+  .dimension-expanded .dimension-sheet-data {
+    transform: perspective(1400px) translateY(102px) translateZ(-35px)
+      rotateX(3deg) rotateY(-3deg);
+  }
+  .dimension-sheet-label,
+  .dimension-front-label {
+    left: 13px;
+    right: 13px;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dimension-scene,
+  .dimension-front,
+  .dimension-sheet,
+  .dimension-front-label,
+  .dimension-front .showcase-footnote,
+  .dimension-toggle {
+    transition: none;
+  }
+  .dimension-front {
+    transform: none;
+  }
+  .dimension-expanded .dimension-front {
+    transform: scale(0.98);
+  }
+  .dimension-expanded .dimension-sheet-logic {
+    transform: translateY(51px);
+  }
+  .dimension-expanded .dimension-sheet-data {
+    transform: translateY(102px);
+  }
+  .dimension-reflection {
+    display: none;
+  }
+}

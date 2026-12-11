@@ -1,19 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
+  ArrowRight,
   ArrowUpRight,
+  BriefcaseBusiness,
   Check,
   ChevronDown,
   Code2,
+  CodeXml,
   Copy,
   Download,
-  CodeXml,
   GraduationCap,
-  Layers3,
-  BriefcaseBusiness,
   Mail,
   MapPin,
+  MessageCircle,
   Menu,
+  Phone,
   Plus,
   X,
 } from "lucide-react";
@@ -23,11 +25,14 @@ import {
   experience,
   profile,
   projects,
-  skillGroups,
 } from "./data/portfolio.js";
-import ProjectDeck from "./components/ProjectDeck.jsx";
-import ProjectStack from "./components/ProjectStack.jsx";
-import ProjectArtwork from "./components/ProjectArtwork.jsx";
+import IntroSplash from "./components/IntroSplash.jsx";
+import DimensionStage from "./components/DimensionStage.jsx";
+import PortraitStudio from "./components/PortraitStudio.jsx";
+import portraitCutout from "./assets/vansh-profile-cutout.webp";
+import InteractiveShowcase from "./components/InteractiveShowcase.jsx";
+import ProjectVisual from "./components/ProjectVisual.jsx";
+import SkillsEvidence from "./components/SkillsEvidence.jsx";
 import ProjectDialog from "./components/ProjectDialog.jsx";
 import profilePhoto from "./assets/vansh-profile.jpg";
 
@@ -80,7 +85,8 @@ function Navbar() {
           aria-label="Vansh Mirani, home"
           onClick={() => setOpen(false)}
         >
-          vm<span>.</span>
+          v<span>m</span>
+          <i>.</i>
         </a>
         <nav aria-label="Main navigation" className="desktop-nav">
           {navItems.map((item) => (
@@ -91,11 +97,11 @@ function Navbar() {
         </nav>
         <div className="nav-actions">
           <a
-            className="button button-small button-outline"
+            className="nav-resume"
             href="/resume.pdf"
             download="Vansh_Mirani_Software_Developer_Resume.pdf"
           >
-            Resume <Download size={14} aria-hidden="true" />
+            Resume <Download size={15} aria-hidden="true" />
           </a>
           <button
             type="button"
@@ -136,8 +142,7 @@ function Reveal({ children, className = "", ...props }) {
       !("IntersectionObserver" in window)
     )
       return;
-    const rect = element.getBoundingClientRect();
-    if (rect.top < window.innerHeight) return;
+    if (element.getBoundingClientRect().top < window.innerHeight) return;
     element.classList.add("reveal-pending");
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -146,7 +151,7 @@ function Reveal({ children, className = "", ...props }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.08 },
+      { threshold: 0.06 },
     );
     observer.observe(element);
     return () => observer.disconnect();
@@ -163,7 +168,7 @@ function SectionHeading({ number, label, title, children }) {
     <div className="section-heading">
       <div>
         <p className="eyebrow">
-          <span className="section-number">{number}</span>
+          <span>{number}</span>
           {label}
         </p>
         <h2>{title}</h2>
@@ -174,33 +179,19 @@ function SectionHeading({ number, label, title, children }) {
 }
 
 function ProjectCard({ project, index, onOpen }) {
-  const handlePointer = (event) => {
-    if (
-      event.pointerType !== "mouse" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty(
-      "--pointer-x",
-      `${event.clientX - rect.left}px`,
-    );
-    event.currentTarget.style.setProperty(
-      "--pointer-y",
-      `${event.clientY - rect.top}px`,
-    );
-  };
   return (
-    <article className="project-card" onPointerMove={handlePointer}>
+    <article
+      className={`project-card${index === 2 ? " project-card-wide" : ""}`}
+    >
       <button
         className="project-cover-button"
         type="button"
         aria-label={`Explore ${project.title}`}
         onClick={(event) => onOpen(project, event.currentTarget)}
       >
-        <ProjectArtwork project={project} />
+        <ProjectVisual project={project} />
         <span className="cover-corner" aria-hidden="true">
-          <ArrowUpRight size={20} />
+          <ArrowUpRight size={21} />
         </span>
       </button>
       <div className="project-card-body">
@@ -214,7 +205,7 @@ function ProjectCard({ project, index, onOpen }) {
             onClick={(event) => onOpen(project, event.currentTarget)}
           >
             {project.title}
-            <ArrowUpRight size={20} aria-hidden="true" />
+            <ArrowUpRight size={23} aria-hidden="true" />
           </button>
         </h3>
         <p>{project.summary}</p>
@@ -223,17 +214,26 @@ function ProjectCard({ project, index, onOpen }) {
             <span key={tag}>{tag}</span>
           ))}
         </div>
-        {project.live && (
-          <a
-            className="text-link project-live-link"
-            href={project.live}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Open ${project.title} live demo`}
+        <div className="project-card-actions">
+          <button
+            className="text-link"
+            type="button"
+            onClick={(event) => onOpen(project, event.currentTarget)}
           >
-            Live demo <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        )}
+            Explore project <ArrowRight size={15} aria-hidden="true" />
+          </button>
+          {project.live && (
+            <a
+              className="text-link"
+              href={project.live}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open ${project.title} live demo`}
+            >
+              Live site <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
@@ -254,16 +254,15 @@ function Projects({ onOpen }) {
             label="Selected work"
             title={
               <>
-                A few things
-                <br className="mobile-break" /> I've brought to life
-                <span className="blue-text">.</span>
+                A few ideas.
+                <br />
+                <em>Made real.</em>
               </>
             }
           >
             <p className="section-note">
-              Real problems, a little curiosity,
-              <br />
-              and a lot of building.
+              Useful problems. Thoughtful interfaces.
+              <br /> A little bit of me in every build.
             </p>
           </SectionHeading>
         </Reveal>
@@ -276,8 +275,11 @@ function Projects({ onOpen }) {
         </div>
         <div className="archive-heading">
           <div>
-            <span className="small-label">THERE'S MORE TO EXPLORE</span>
-            <p>Big builds. Small experiments. All part of the journey.</p>
+            <span className="small-label">THE REST OF THE COLLECTION</span>
+            <p>
+              Hackathon builds, side projects, and things I learned along the
+              way.
+            </p>
           </div>
           <button
             className="button button-outline archive-button"
@@ -348,56 +350,46 @@ function Projects({ onOpen }) {
   );
 }
 
-function About() {
+function About({ onOpen }) {
   return (
     <section id="about" className="section about-section">
       <div className="container">
-        <Reveal>
-          <SectionHeading
-            number="02"
-            label="A little about me"
-            title={
-              <>
-                The person
-                <br />
-                behind the pixels<span className="blue-text">.</span>
-              </>
-            }
-          />
-        </Reveal>
         <div className="about-layout">
           <Reveal className="portrait-layout">
-            <div className="portrait-frame">
-              <img
-                src={profilePhoto}
-                alt="Vansh Mirani"
-                width="1105"
-                height="1423"
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="portrait-tag">
-                <MapPin size={14} aria-hidden="true" />
-                Ahmedabad, India
-              </span>
-            </div>
-            <span className="photo-caption">Always a work in progress.</span>
+            <PortraitStudio src={portraitCutout} />
           </Reveal>
           <Reveal className="about-copy">
-            <p className="about-lead">
-              A curious mind.
-              <br />A <span className="blue-text">builder</span> at heart.
-            </p>
-            <p>{profile.summary}</p>
+            <SectionHeading
+              number="02"
+              label="A little about me"
+              title={
+                <>
+                  A curious mind.
+                  <br />
+                  <em>A builder at heart.</em>
+                </>
+              }
+            />
             <p>
-              I'm studying Computer Science at Indus University. My favourite
-              part of a project is connecting the pieces: a clear interface,
-              useful functionality, and the details that make it feel right.
+              I'm Vansh, a Computer Science student at Indus University. I enjoy
+              taking an everyday problem and turning it into something people
+              can actually use.
             </p>
             <p>
-              I'm looking for an opportunity to contribute, learn from a team,
-              and keep getting better at what I do.
+              My favourite part is connecting the pieces: a thoughtful
+              interface, the logic behind it, and those small details that make
+              an experience feel right.
             </p>
+            <div className="about-facts">
+              <div>
+                <span>My focus</span>
+                <strong>Full-stack web development</strong>
+              </div>
+              <div>
+                <span>My next chapter</span>
+                <strong>Learning with a great team</strong>
+              </div>
+            </div>
             <div className="about-links">
               <a
                 className="text-link"
@@ -405,7 +397,7 @@ function About() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <CodeXml size={17} />
+                <CodeXml size={17} aria-hidden="true" />
                 GitHub
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
@@ -415,33 +407,15 @@ function About() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <BriefcaseBusiness size={17} />
+                <BriefcaseBusiness size={17} aria-hidden="true" />
                 LinkedIn
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
           </Reveal>
         </div>
-        <Reveal>
-          <div className="toolbox" id="skills">
-            <div className="toolbox-title">
-              <Layers3 size={19} aria-hidden="true" />
-              <h3>My everyday toolkit</h3>
-              <span>Always room for something new.</span>
-            </div>
-            <div className="skill-groups">
-              {skillGroups.map((group) => (
-                <div className="skill-group" key={group.title}>
-                  <h4>{group.title}</h4>
-                  <ul>
-                    {group.skills.map((skill) => (
-                      <li key={skill}>{skill}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
+        <Reveal className="skills-evidence-wrap">
+          <SkillsEvidence projects={projects} onOpen={onOpen} />
         </Reveal>
       </div>
     </section>
@@ -455,18 +429,18 @@ function Journey() {
         <Reveal>
           <SectionHeading
             number="03"
-            label="Learning along the way"
+            label="The journey so far"
             title={
               <>
-                Every step
-                <br /> adds something<span className="blue-text">.</span>
+                Learning.
+                <br /> Building.
+                <br />
+                <em>Repeat.</em>
               </>
             }
           />
           <p className="journey-note">
-            The foundations, the practice,
-            <br />
-            and the people I learn from.
+            The foundations, the practice, and the people I learn from.
           </p>
           <a
             id="resume"
@@ -474,23 +448,23 @@ function Journey() {
             href="/resume.pdf"
             download="Vansh_Mirani_Software_Developer_Resume.pdf"
           >
-            Download my resume
+            The full story, on paper
             <Download size={16} aria-hidden="true" />
           </a>
         </Reveal>
         <Reveal className="timeline">
-          <div id="education" className="timeline-entry">
+          <div className="timeline-entry">
             <span className="timeline-dot">
-              <GraduationCap size={17} aria-hidden="true" />
+              <GraduationCap size={19} aria-hidden="true" />
             </span>
             <p className="small-label">{education[0].period} / EDUCATION</p>
             <h3>{education[0].degree}</h3>
             <p className="timeline-place">{education[0].institution}</p>
             <p>{education[0].description}</p>
           </div>
-          <div id="experience" className="timeline-entry">
+          <div className="timeline-entry">
             <span className="timeline-dot">
-              <Code2 size={17} aria-hidden="true" />
+              <Code2 size={19} aria-hidden="true" />
             </span>
             <p className="small-label">PRACTICAL EXPERIENCE</p>
             <h3>{experience[0].title}</h3>
@@ -518,6 +492,46 @@ function Journey() {
 function Contact() {
   const [copyState, setCopyState] = useState("idle");
   const timerRef = useRef(null);
+  const contactOptions = [
+    {
+      label: "Email",
+      description: "Write to me",
+      href: `mailto:${profile.email}`,
+      icon: Mail,
+      ariaLabel: "Email Vansh Mirani",
+    },
+    {
+      label: "WhatsApp",
+      description: "Start a conversation",
+      href: `https://wa.me/${profile.phone.replace(/\D/g, "")}`,
+      icon: MessageCircle,
+      ariaLabel: "Chat with Vansh Mirani on WhatsApp",
+      external: true,
+    },
+    {
+      label: "LinkedIn",
+      description: "Let's connect",
+      href: profile.linkedin,
+      icon: BriefcaseBusiness,
+      ariaLabel: "Connect with Vansh Mirani on LinkedIn",
+      external: true,
+    },
+    {
+      label: "GitHub",
+      description: "Explore my code",
+      href: profile.github,
+      icon: CodeXml,
+      ariaLabel: "Explore Vansh Mirani on GitHub",
+      external: true,
+    },
+    {
+      label: "Call",
+      description: "Say hello directly",
+      href: `tel:${profile.phone.replace(/\s/g, "")}`,
+      icon: Phone,
+      ariaLabel: "Call Vansh Mirani",
+    },
+  ];
   useEffect(() => () => window.clearTimeout(timerRef.current), []);
   const copyEmail = async () => {
     window.clearTimeout(timerRef.current);
@@ -535,19 +549,63 @@ function Contact() {
         <Reveal>
           <div className="contact-top">
             <p className="eyebrow">
-              <span className="section-number">04</span>Have something in mind?
+              <span>04</span>Have a good idea?
             </p>
             <span className="availability">
               <span />
               Open to opportunities
             </span>
           </div>
-          <h2>
-            Let's build
-            <br />
-            something <span className="blue-text">good.</span>
-            <ArrowUpRight className="contact-arrow" aria-hidden="true" />
-          </h2>
+          <div className="contact-title-row">
+            <h2>
+              Let's make
+              <br />
+              <em>something click.</em>
+            </h2>
+            <a
+              className="contact-orb"
+              href={`mailto:${profile.email}`}
+              aria-label="Start a conversation by email"
+            >
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+          <nav className="contact-methods" aria-label="Contact options">
+            {contactOptions.map(
+              ({
+                label,
+                description,
+                href,
+                icon: Icon,
+                ariaLabel,
+                external,
+              }) => (
+                <a
+                  key={label}
+                  className={`contact-method contact-method-${label.toLowerCase()}`}
+                  href={href}
+                  aria-label={ariaLabel}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                >
+                  <span className="contact-method-top">
+                    <span className="contact-method-icon">
+                      <Icon size={20} aria-hidden="true" />
+                    </span>
+                    <ArrowUpRight
+                      className="contact-method-arrow"
+                      size={17}
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span className="contact-method-copy">
+                    <strong>{label}</strong>
+                    <span>{description}</span>
+                  </span>
+                </a>
+              ),
+            )}
+          </nav>
           <div className="contact-bottom">
             <div className="email-group">
               <a className="email-link" href={`mailto:${profile.email}`}>
@@ -590,8 +648,24 @@ function Contact() {
 }
 
 export default function App() {
+  const [introOpen, setIntroOpen] = useState(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return false;
+    try {
+      return sessionStorage.getItem("vansh-intro-seen-v1") !== "true";
+    } catch {
+      return true;
+    }
+  });
+  const closeIntro = () => {
+    setIntroOpen(false);
+    try {
+      sessionStorage.setItem("vansh-intro-seen-v1", "true");
+    } catch {
+      /* Storage can be unavailable in private sessions. */
+    }
+  };
   const [selectedProject, setSelectedProject] = useState(null);
-  const [activeIndex, setActiveIndex] = useState(0);
   const projectTriggerRef = useRef(null);
   const openProject = (project, trigger) => {
     projectTriggerRef.current = trigger;
@@ -608,104 +682,98 @@ export default function App() {
       </a>
       <Navbar />
       <main id="main">
-        <section id="top" className="hero-section">
+        <section id="top" className="studio-hero">
+          <div className="hero-grid-texture" aria-hidden="true" />
           <div className="container">
-            <div className="hero-overline">
+            <div className="studio-topline">
               <span className="availability">
                 <span />
                 Open to internships & opportunities
               </span>
-              <span className="small-label portfolio-year">
-                PORTFOLIO / {new Date().getFullYear()}
-              </span>
             </div>
-            <div className="hero-layout">
-              <div className="hero-copy">
-                <p className="hero-greeting">Hi, I'm</p>
+            <div className="studio-layout">
+              <div className="studio-intro">
+                <div className="hero-identity">
+                  <img src={profilePhoto} width="44" height="44" alt="" />
+                  <div>
+                    <span>Vansh Mirani</span>
+                    <p>Full-stack developer</p>
+                  </div>
+                  <span className="identity-wave" aria-hidden="true">
+                    ✳
+                  </span>
+                </div>
                 <h1>
-                  Vansh
-                  <br /> Mirani<span>.</span>
+                  I build things
+                  <br />
+                  that <em>just click.</em>
                 </h1>
-                <p className="hero-role">
-                  Developer. Builder. <span>Curious human.</span>
-                </p>
-                <p className="hero-description">
-                  Turning everyday ideas into thoughtful
-                  <br className="desktop-break" /> experiences for the web.
+                <p className="studio-description">
+                  From campus commutes to event check-ins, I turn everyday
+                  problems into useful web experiences.
                 </p>
                 <div className="hero-actions">
                   <a className="button button-primary" href="#projects">
                     Explore my work
-                    <ArrowUpRight size={18} aria-hidden="true" />
+                    <ArrowDown size={17} aria-hidden="true" />
                   </a>
-                  <a
-                    className="button button-outline"
-                    href="/resume.pdf"
-                    download="Vansh_Mirani_Software_Developer_Resume.pdf"
-                  >
-                    Resume
-                    <Download size={16} aria-hidden="true" />
+                  <a className="button button-outline" href="#contact">
+                    Let's talk
+                    <ArrowUpRight size={17} aria-hidden="true" />
                   </a>
                 </div>
+                <div className="hero-personal-note">
+                  <span className="handdrawn-arrow" aria-hidden="true">
+                    ↳
+                  </span>
+                  <span>A little curiosity. A lot of building.</span>
+                </div>
               </div>
-              <div className="hero-toolkit">
-                <ProjectStack project={projects[activeIndex]} />
-              </div>
-              <div className="hero-projects">
-                <ProjectDeck
-                  projects={projects}
-                  activeIndex={activeIndex}
-                  onSelect={setActiveIndex}
-                  onOpen={openProject}
-                />
+              <div className="studio-playground">
+                <DimensionStage>
+                  <InteractiveShowcase
+                    projects={featuredProjects}
+                    onOpen={openProject}
+                  />
+                </DimensionStage>
               </div>
             </div>
-            <div className="hero-footer">
+            <div className="studio-footer">
               <span>
                 <MapPin size={13} aria-hidden="true" />
                 Ahmedabad, India
               </span>
               <a href="#projects">
-                A FEW THINGS I'VE BUILT
+                SCROLL TO EXPLORE
                 <ArrowDown size={14} aria-hidden="true" />
               </a>
               <div>
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="GitHub"
-                >
-                  <CodeXml size={17} />
+                <a href={profile.github} target="_blank" rel="noreferrer">
+                  GitHub
+                  <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="LinkedIn"
-                >
-                  <BriefcaseBusiness size={17} />
-                </a>
-                <a href={`mailto:${profile.email}`} aria-label="Email Vansh">
-                  <Mail size={17} />
+                <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                  LinkedIn
+                  <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </div>
             </div>
           </div>
         </section>
         <Projects onOpen={openProject} />
-        <About />
+        <About onOpen={openProject} />
         <Journey />
         <Contact />
       </main>
       <footer className="site-footer">
         <div className="container">
           <a className="wordmark" href="#top" aria-label="Back to top">
-            vm<span>.</span>
+            v<span>m</span>
+            <i>.</i>
           </a>
           <p>
             © {new Date().getFullYear()} Vansh Mirani
-            <span>Built with care & a little curiosity.</span>
+            <span>Made with intent. Always evolving.</span>
           </p>
           <a className="text-link" href="#top">
             Back to top
@@ -714,6 +782,7 @@ export default function App() {
         </div>
       </footer>
       <ProjectDialog project={selectedProject} onClose={closeProject} />
+      {introOpen && <IntroSplash onComplete={closeIntro} />}
     </>
   );
 }

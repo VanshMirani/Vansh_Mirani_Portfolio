@@ -2,7 +2,7 @@
 
 A personal portfolio built with React, JavaScript/JSX, and Vite. The graphite and ice-blue design brings together selected work, a project collection, skills, education, and contact details in a responsive layout.
 
-The opening project deck lets visitors swipe or drag through the collection, use its arrows or project selectors, and open a project for more details. It uses lightweight CSS animation and respects reduced-motion preferences.
+The opening showcase contains interactive concept previews for SmartTransit, Event Flow, and Expense Tracker. Visitors can replay a sample journey, check a sample ticket, and explore sample expenses. These previews use labelled sample data, not production services. Skills link back to project evidence. The interface uses lightweight CSS animation and respects reduced-motion preferences. A 2.8-second glass-fragment intro plays automatically once per browser-tab session, then reveals the portfolio without any Skip or Replay controls. “Behind the screen” reveals the showcase’s interface, logic, and data layers. The portrait has a separate background cutout, a perspective frame, and three background-light presets; the original photo remains available.
 
 Existing portfolio address: [vansh-mirani-portfolio.vercel.app](https://vansh-mirani-portfolio.vercel.app/). Local changes are not published automatically just by running this project.
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, Check, CodeXml, X } from "lucide-react";
-import ProjectArtwork from "./ProjectArtwork.jsx";
+import ProjectVisual from "./ProjectVisual.jsx";
 
 export default function ProjectDialog({ project, onClose }) {
   const ref = useRef(null);
@@ -46,7 +46,7 @@ export default function ProjectDialog({ project, onClose }) {
               <X size={22} />
             </button>
           </div>
-          <ProjectArtwork project={project} compact />
+          <ProjectVisual project={project} />
           <div className="dialog-copy">
             <p className="eyebrow">{project.type}</p>
             <h2 id="project-dialog-title">

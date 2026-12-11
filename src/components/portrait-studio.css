@@ -1,0 +1,298 @@
+.portrait-studio {
+  width: 100%;
+  max-width: 415px;
+  margin: 0 auto;
+  --portrait-light: #78baff;
+  --portrait-shade: #234f91;
+}
+.portrait-stage {
+  --portrait-rx: 0deg;
+  --portrait-ry: -5deg;
+  --portrait-shine-x: 50%;
+  position: relative;
+  perspective: 1200px;
+  padding: 23px 15px 12px;
+  isolation: isolate;
+}
+.portrait-studio-halo {
+  position: absolute;
+  z-index: -1;
+  inset: 12% -10% 2%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--portrait-light) 16%, transparent),
+    transparent 68%
+  );
+  transition: background 450ms;
+}
+.portrait-object {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--portrait-rx)) rotateY(var(--portrait-ry));
+  transition: transform 340ms cubic-bezier(0.2, 0.75, 0.3, 1);
+}
+.portrait-depth-sheet {
+  position: absolute;
+  inset: 12px -12px -12px 12px;
+  border: 1px solid #719bc54a;
+  border-radius: 22px;
+  background: linear-gradient(140deg, #1e3e6040, #0c182945);
+  transform: translateZ(-24px) rotate(3deg);
+}
+.portrait-studio-window {
+  position: relative;
+  height: 415px;
+  border: 1px solid #80ade865;
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    var(--portrait-shade),
+    #111e32 60%,
+    #0a1422
+  );
+  transform-style: preserve-3d;
+}
+.portrait-studio-grid {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image:
+    linear-gradient(#94c6ff0a 1px, transparent 1px),
+    linear-gradient(90deg, #94c6ff0a 1px, transparent 1px);
+  background-size: 33px 33px;
+  mask-image: linear-gradient(black, transparent 90%);
+}
+.portrait-orbit {
+  position: absolute;
+  left: 10%;
+  top: 14%;
+  width: 80%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--portrait-light) 40%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 28px color-mix(in srgb, var(--portrait-light) 8%, transparent);
+}
+.portrait-orbit-one {
+  transform: rotate(-28deg) scaleY(0.7);
+}
+.portrait-orbit-two {
+  transform: rotate(50deg) scaleY(0.63);
+  border-style: dashed;
+  opacity: 0.4;
+}
+.portrait-edition {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  color: #a2bcda;
+  font-size: 7px;
+  letter-spacing: 1.8px;
+}
+.portrait-background-word {
+  position: absolute;
+  top: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--portrait-light);
+  opacity: 0.12;
+  font-size: 112px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  letter-spacing: -8px;
+  line-height: 1.3;
+}
+.portrait-studio-window img {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  bottom: 0;
+  left: 0;
+  transform: translateZ(32px);
+  border-radius: 17px 17px 0 0;
+}
+.portrait-studio-vignette {
+  position: absolute;
+  z-index: 2;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, #09142420 50%, #091424d6);
+  pointer-events: none;
+  border-radius: 0 0 0 0;
+  transform: translateZ(33px);
+}
+.portrait-studio-location {
+  position: absolute;
+  z-index: 3;
+  bottom: 16px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #c2d5eb;
+  font-size: 9px;
+  transform: translateZ(34px);
+}
+.portrait-nameplate {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 19px 21px 21px;
+  border: 1px solid #80ade865;
+  border-top: 1px solid #a7ccf32a;
+  border-radius: 0 0 20px 20px;
+  background: linear-gradient(115deg, #162a43, #0e1c30);
+  color: #a7c9f0;
+  transform: translateZ(12px);
+}
+.portrait-nameplate div > span {
+  display: block;
+  color: #88a2c2;
+  font-size: 9px;
+  margin-bottom: 6px;
+}
+.portrait-nameplate strong {
+  color: #edf4ff;
+  font-size: 24px;
+  letter-spacing: -1px;
+  font-weight: 500;
+}
+.portrait-nameplate strong span {
+  color: var(--portrait-light);
+}
+.portrait-glass-edge {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--portrait-light),
+    transparent
+  );
+  transform: translateZ(35px);
+  opacity: 0.65;
+}
+.portrait-glass-edge::after {
+  position: absolute;
+  content: "";
+  top: 0;
+  left: var(--portrait-shine-x);
+  width: 38px;
+  height: 3px;
+  background: #e4f2ff;
+  box-shadow: 0 0 16px 2px var(--portrait-light);
+  transform: translateX(-50%);
+  transition: left 200ms;
+}
+.portrait-studio-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 25px 13px 0;
+}
+.portrait-studio-caption > span {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  color: #90a9c9;
+}
+.portrait-studio-caption button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 1px solid #48678b70;
+  border-radius: 20px;
+  background: #132239;
+  color: #b7cce7;
+  font-size: 9px;
+}
+.portrait-studio-caption button:hover {
+  border-color: var(--portrait-light);
+  color: #edf4ff;
+}
+.portrait-studio-caption button i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--portrait-light);
+  box-shadow: 0 0 6px var(--portrait-light);
+}
+.portrait-studio-caption button:focus-visible {
+  outline: 2px solid #b4d6ff;
+  outline-offset: 4px;
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .portrait-stage {
+    padding-inline: 5px;
+  }
+  .portrait-studio-window {
+    height: 350px;
+  }
+  .portrait-studio-caption {
+    justify-content: center;
+  }
+  .portrait-nameplate strong {
+    font-size: 22px;
+  }
+}
+@media (max-width: 540px) {
+  .portrait-studio {
+    max-width: 370px;
+  }
+  .portrait-stage {
+    padding: 15px 12px 10px;
+  }
+  .portrait-studio-window {
+    height: 360px;
+  }
+  .portrait-nameplate {
+    padding: 16px 18px;
+  }
+  .portrait-studio-caption {
+    margin-top: 22px;
+    gap: 4px;
+    justify-content: center;
+  }
+  .portrait-studio-caption > span {
+    font-size: 12px;
+    margin-right: 6px;
+  }
+}
+@media (max-width: 370px) {
+  .portrait-studio-window {
+    height: 300px;
+  }
+  .portrait-nameplate strong {
+    font-size: 21px;
+  }
+  .portrait-background-word {
+    font-size: 90px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-object {
+    transform: none;
+    transition: none;
+  }
+  .portrait-glass-edge::after,
+  .portrait-studio-halo {
+    transition: none;
+  }
+}
