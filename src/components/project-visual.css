@@ -24,6 +24,10 @@
   background:
     radial-gradient(ellipse at 55% 50%, #334a8a62, transparent 72%), #111b31;
 }
+.project-visual--movemento {
+  background:
+    radial-gradient(ellipse at 44% 48%, #28557666, transparent 72%), #0d1c2e;
+}
 .project-visual--expense-tracker {
   background:
     radial-gradient(ellipse at 45% 50%, #373c7f66, transparent 72%), #111a2f;

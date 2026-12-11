@@ -15,8 +15,8 @@ const layers = [
         note: "Maps and dedicated transport screens for each user role.",
       },
       {
-        id: "event-flow",
-        note: "From discovering an event to booking a place.",
+        id: "movemento",
+        note: "Narrated tutorials, captions, and keyboard-friendly controls.",
       },
     ],
   },
@@ -42,15 +42,15 @@ const layers = [
     label: "Data",
     icon: Database,
     description: "Giving events, bookings, and everyday records a home.",
-    tools: ["PostgreSQL", "MongoDB", "Prisma"],
+    tools: ["PostgreSQL", "MongoDB", "Prisma", "SQLite"],
     examples: [
       {
         id: "event-flow",
         note: "Event and booking records with PostgreSQL and Prisma.",
       },
       {
-        id: "expense-tracker",
-        note: "Organising daily expense records with MongoDB.",
+        id: "movemento",
+        note: "Searchable, editable recaps saved in SQLite and exported to share.",
       },
     ],
   },

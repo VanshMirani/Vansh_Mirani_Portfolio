@@ -6,6 +6,7 @@ import {
   Check,
   CircleDollarSign,
   Clock3,
+  ScanLine,
   MapPin,
   Pause,
   Play,
@@ -13,6 +14,7 @@ import {
   ShieldCheck,
   Ticket,
 } from "lucide-react";
+import MovementoDemo from "./MovementoDemo.jsx";
 import "./interactive-showcase.css";
 
 const route = [
@@ -25,11 +27,13 @@ const route = [
 ];
 const routePath = "M56 212H130L185 152H277L331 91H467";
 const projectIcons = {
+  movemento: ScanLine,
   smarttransit: BusFront,
   "event-flow": Ticket,
   "expense-tracker": CircleDollarSign,
 };
 const labels = {
+  movemento: "Movemento",
   smarttransit: "SmartTransit",
   "event-flow": "Event Flow",
   "expense-tracker": "Expenses",
@@ -557,7 +561,9 @@ export default function InteractiveShowcase({ projects, onOpen }) {
           aria-labelledby={`${id}-tab-${selection}`}
           key={project.id}
         >
-          {project.id === "smarttransit" ? (
+          {project.id === "movemento" ? (
+            <MovementoDemo />
+          ) : project.id === "smarttransit" ? (
             <TransitDemo />
           ) : project.id === "event-flow" ? (
             <EventDemo />

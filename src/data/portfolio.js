@@ -15,6 +15,33 @@ export const profile = {
 // All project views use this list. Keep IDs stable and live links null until verified.
 export const projects = [
   {
+    id: "movemento",
+    title: "Movemento",
+    type: "AI-Assisted Learning Workspace",
+    category: "Full-stack",
+    featured: true,
+    summary: "From hands-on demonstrations to spoken steps and saved recaps.",
+    description:
+      "An accessible learning workspace that helps people follow hands-on demonstrations when the camera view is hard to see. It combines browser-based movement tracking, AI descriptions of short videos, and narrated tutorials with timestamped recaps to revisit or share.",
+    contributions: [
+      "Browser-based pose, hand, and face tracking with MediaPipe",
+      "Google Gemini video descriptions with optional spoken playback",
+      "Narrated tutorials with captions and keyboard playback controls",
+      "Searchable, editable SQLite recaps with Markdown and JSON exports",
+    ],
+    tags: [
+      "React.js",
+      "JavaScript",
+      "MediaPipe",
+      "Google Gemini",
+      "Node.js",
+      "Express.js",
+      "SQLite",
+    ],
+    github: "https://github.com/VanshMirani/Movemento",
+    live: null,
+  },
+  {
     id: "smarttransit",
     title: "SmartTransit",
     type: "Campus Transport Platform",
@@ -64,7 +91,7 @@ export const projects = [
     title: "Expense Tracker",
     type: "Full-Stack Web App",
     category: "Full-stack",
-    featured: true,
+    featured: false,
     summary: "Everyday spending, easier to keep track of.",
     description:
       "A full-stack application for recording, organizing, and managing daily expenses through a straightforward dashboard.",

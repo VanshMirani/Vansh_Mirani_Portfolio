@@ -424,10 +424,84 @@ function ExpenseVisual({ id }) {
   );
 }
 
+function MovementoVisual({ id }) {
+  const joints = [
+    [214, 215], [184, 186], [166, 166], [151, 154],
+    [193, 165], [186, 137], [183, 114], [181, 96],
+    [215, 158], [214, 127], [213, 103], [212, 85],
+    [237, 162], [240, 134], [243, 113], [245, 98],
+    [255, 175], [268, 153], [277, 138], [284, 125],
+  ];
+  const waveHeights = [9, 17, 26, 13, 31, 20, 10, 24, 16, 8, 19, 12];
+
+  return (
+    <svg
+      className="project-visual-scene"
+      viewBox="0 0 600 300"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id={`${id}-movement-panel`} x1="83" y1="64" x2="373" y2="258" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#1D3A54" />
+          <stop offset="1" stopColor="#102237" />
+        </linearGradient>
+        <linearGradient id={`${id}-movement-line`} x1="151" y1="96" x2="284" y2="215" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#B7E8F6" />
+          <stop offset="1" stopColor="#75AFFF" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="299" cy="261" rx="214" ry="16" fill="#030C17" opacity=".6" />
+      <g transform="rotate(-5 232 151)">
+        <rect x="67" y="62" width="332" height="193" rx="17" fill="#0A1625" stroke="#294862" />
+        <rect x="71" y="53" width="332" height="193" rx="17" fill={`url(#${id}-movement-panel)`} stroke="#5B80A2" strokeOpacity=".8" />
+        <path d="M72 87H402" stroke="#54738F" strokeOpacity=".35" />
+        <circle cx="88" cy="70" r="3" fill="#7AB4D5" />
+        <circle cx="99" cy="70" r="3" fill="#5A7996" />
+        <circle cx="110" cy="70" r="3" fill="#3D5873" />
+        <text x="134" y="74" fill="#D2E6F7" fontSize="10" letterSpacing="2">MOVEMENTO</text>
+        <text x="373" y="74" fill="#8EAFCB" fontSize="9" textAnchor="end">SAMPLE</text>
+        <g stroke="#43617D" strokeOpacity=".22">
+          <path d="M101 112H375M101 148H375M101 184H375M101 220H375" />
+          <path d="M122 96V231M166 96V231M210 96V231M254 96V231M298 96V231M342 96V231" />
+        </g>
+        <path d="M138 133V108h24M272 108h25v25M297 197v27h-24M162 224h-24v-25" stroke="#78B8DD" strokeOpacity=".65" strokeWidth="1.3" strokeLinecap="round" />
+        <path d="M214 215 184 186 166 166 151 154M214 215 193 165 186 137 183 114 181 96M214 215 215 158 214 127 213 103 212 85M214 215 237 162 240 134 243 113 245 98M214 215 255 175 268 153 277 138 284 125M193 165 215 158 237 162 255 175" stroke={`url(#${id}-movement-line)`} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        {joints.map(([x, y], index) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r={index === 0 ? 5 : 3} fill="#C0E8FF" stroke="#203F5A" strokeWidth="1.3" />
+        ))}
+        <circle cx="214" cy="215" r="11" stroke="#95D1FF" strokeOpacity=".35" />
+        <path d="M316 151h47m-7-6 7 6-7 6" stroke="#7DB3E3" strokeOpacity=".65" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+      <g transform="translate(361 59) rotate(4 80 25)">
+        <rect width="155" height="49" rx="13" fill="#18364F" stroke="#638EAF" />
+        <circle cx="23" cy="24.5" r="12" fill="#2A4E6A" />
+        <path d="M17 22h3l4-4v13l-4-4h-3v-5Zm10-2c4 3 4 6 0 9" stroke="#C0E6FF" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        {waveHeights.map((height, index) => (
+          <rect key={index} x={46 + index * 7} y={(49 - height) / 2} width="3" height={height} rx="1.5" fill={index < 7 ? "#B1DEFF" : "#5881A2"} />
+        ))}
+      </g>
+      <g transform="translate(329 132) rotate(4 105 60)">
+        <rect x="-3" y="7" width="206" height="114" rx="15" fill="#091623" />
+        <rect width="206" height="114" rx="15" fill="#C2DEFA" stroke="#E0F0FF" />
+        <text x="17" y="25" fill="#3A6287" fontSize="9" fontWeight="600" letterSpacing="1.6">MOTION, IN WORDS.</text>
+        <text x="17" y="51" fill="#173957" fontSize="17" fontWeight="600">Follow the movement.</text>
+        <path d="M17 64H189" stroke="#91B3D1" strokeOpacity=".6" />
+        <rect x="17" y="78" width="39" height="20" rx="6" fill="#A4C7E6" />
+        <text x="36.5" y="91" fill="#294F72" fontSize="9" textAnchor="middle">00:08</text>
+        <text x="66" y="91" fill="#3A6287" fontSize="11">A clearer recap.</text>
+      </g>
+      <circle cx="92" cy="244" r="4" fill="#91CBEE" opacity=".65" />
+      <path d="M534 116h10m-5-5v10" stroke="#85B5DB" strokeOpacity=".7" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export default function ProjectVisual({ project }) {
   const id = `project-visual-${useId().replace(/:/g, "")}`;
   let visual;
-  if (project.id === "smarttransit") visual = <TransitVisual id={id} />;
+  if (project.id === "movemento") visual = <MovementoVisual id={id} />;
+  else if (project.id === "smarttransit") visual = <TransitVisual id={id} />;
   else if (project.id === "event-flow") visual = <EventVisual id={id} />;
   else if (project.id === "expense-tracker") visual = <ExpenseVisual id={id} />;
   else visual = <ProjectArtwork project={project} />;
